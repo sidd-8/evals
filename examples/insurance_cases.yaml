@@ -1,0 +1,31 @@
+name: insurance-agent
+version: "1"
+
+cases:
+  - id: active-policy
+    input:
+      customer_id: "123"
+    expected_output:
+      customer_id: "123"
+      status: active
+    criteria:
+      - Must return the customer's active insurance policy.
+    expected_tools:
+      - name: get_active_insurance
+        arguments:
+          customer_id: "123"
+        min_calls: 1
+        max_calls: 1
+
+  - id: missing-policy
+    input:
+      customer_id: "404"
+    expected_output:
+      customer_id: "404"
+      status: not_found
+    expected_tools:
+      - name: get_active_insurance
+        arguments:
+          customer_id: "404"
+        min_calls: 1
+        max_calls: 1
